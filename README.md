@@ -3,7 +3,7 @@
 A task runner and job management plugin for Neovim
 
 <!-- TOC -->
-
+- [Notice](#notice)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -53,6 +53,18 @@ A task runner and job management plugin for Neovim
 
 <!-- /TOC -->
 
+## Notice
+
+This branch is:
+
+1. A fork of the original [overseer.nvim](https://github.com/stevearc/overseer.nvim) + additional
+   changes from the other branches not yet merged to upstream.
+2. **Rebased** with upstream and **force-pushed** whenever new changes
+   are introduced in the other branches.
+3. Expected to have conflicts and cause headaches when pulled or fetched.
+4. **AS IS**, use it at your own risk, [here be dragons](https://en.wikipedia.org/wiki/Here_be_dragons).
+
+---
 ## Features
 
 - Built-in support for many task frameworks (make, npm, cargo, `.vscode/tasks.json`, etc)
