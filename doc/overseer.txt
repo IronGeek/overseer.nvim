@@ -759,6 +759,8 @@ on_complete_dispose                                          *on_complete_dispos
     After task is completed, dispose it after a timeout
 
     Parameters:
+      {force}        `boolean` When true, will dispose even with a nonzero
+                     refcount or when buffer is visible (default `false`)
       {require_view} `list[enum]` Tasks with these statuses must be viewed
                      before they will be disposed (default `[]`)
       {statuses}     `list[enum]` Tasks with one of these statuses will be

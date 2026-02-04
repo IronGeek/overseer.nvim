@@ -43,10 +43,17 @@ return {
         choices = STATUS.values,
       },
     },
+    force = {
+      desc = "When true, will dispose even with a nonzero refcount or when buffer is visible",
+      type = "boolean",
+      default = false,
+    },
   },
   constructor = function(opts)
     opts = opts or {}
     vim.validate("timeout", opts.timeout, "number")
+    vim.validate("force", opts.force, "boolean", true)
+
     return {
       timer = nil,
 
@@ -78,7 +85,7 @@ return {
           1000 * opts.timeout,
           vim.schedule_wrap(function()
             log.debug("task(%s)[on_complete_dispose] attempt dispose", task.id)
-            task:dispose()
+            task:dispose(opts.force)
           end)
         )
       end,
