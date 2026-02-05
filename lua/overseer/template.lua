@@ -103,28 +103,31 @@ local function get_providers()
 
   local all_dirs = vim.list_extend({ "overseer/template" }, config.template_dirs)
   for _, dir in ipairs(all_dirs) do
+    local namespace = dir:gsub("/$", "")
     local path = vim.fs.joinpath("lua", dir, "**", "*.lua")
     local task_files = vim.api.nvim_get_runtime_file(path, true)
     for _, abspath in ipairs(task_files) do
-      local module_name =
-        vim.fs.normalize(abspath):match("^.*(overseer/template/.*)%.lua$"):gsub("/", ".")
-      if not is_disabled_module(module_name) then
-        local tmpl = load_template(module_name)
-        if tmpl then
-          if tmpl.generator then
-            table.insert(file_providers, tmpl)
-          else
-            local provider = {
-              name = tmpl.module,
-              module = tmpl.module,
-              condition = tmpl.condition,
-              generator = function()
-                return { tmpl }
-              end,
-            }
-            ---@cast provider overseer.TemplateProvider
-            validate_template_provider(provider)
-            table.insert(file_providers, provider)
+      local path_match = vim.fs.normalize(abspath):match("^.*(" .. namespace .. "/.*)%.lua$")
+      if path_match then
+        local module_name = path_match:gsub("/", ".")
+        if not is_disabled_module(module_name) then
+          local tmpl = load_template(module_name)
+          if tmpl then
+            if tmpl.generator then
+              table.insert(file_providers, tmpl)
+            else
+              local provider = {
+                name = tmpl.module,
+                module = tmpl.module,
+                condition = tmpl.condition,
+                generator = function()
+                  return { tmpl }
+                end,
+              }
+              ---@cast provider overseer.TemplateProvider
+              validate_template_provider(provider)
+              table.insert(file_providers, provider)
+            end
           end
         end
       end
